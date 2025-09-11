@@ -802,412 +802,308 @@ footer .stars {
     }
 }
 
-/* ===== RESPONSIVIDADE ===== */
-@media (max-width: 1200px) {
-    header h1 { font-size: 2.4rem; }
-    header h1::after { right: -35px; font-size: 1.3rem; }
-    #home h2 { font-size: 3.5rem; }
-    .projetos-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+/* ===== SPOTIFY HERO PLAYER ===== */
+.spotify-hero {
+    background: linear-gradient(135deg, #1ed760 0%, #191414 100%);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0 0 0;
+    width: 100vw;
 }
 
-@media (max-width: 1024px) {
-    header h1 { font-size: 2.2rem; }
-    header h1::after { right: -30px; font-size: 1.2rem; }
-    #home h2 { font-size: 3rem; }
-    #home p { font-size: 1.6rem; }
-    #sobre-mim h2, #projetos h2, #contato h2 { font-size: 3rem; }
-    #sobre-mim p { font-size: 1.4rem; padding: 25px; }
-    #sobre-mim strong { font-size: 1.6rem; }
-    #cartinha { padding: 40px; }
-    
-    header nav ul {
-        gap: 8px;
-    }
-    
-    header nav ul li a {
-        padding: 10px 18px;
-        font-size: 0.95rem;
-    }
+.spotify-player-big {
+    background: rgba(25,20,20,0.95);
+    border-radius: 32px;
+    box-shadow: 0 8px 32px rgba(30,215,96,0.15);
+    padding: 32px 24px 24px 24px;
+    max-width: 370px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
 }
 
-@media (max-width: 768px) {
-    body {
-        padding-top: 100px; /* Header menor em tablets */
-    }
-    
-    header {
-        padding: 15px 0;
-    }
-    
-    header .container {
-        padding: 0 15px;
-    }
-    
-    header h1 { 
-        font-size: 1.8rem; 
-        letter-spacing: 2px;
-        margin-bottom: 12px;
-    }
-    
-    header h1::after { 
-        right: -25px; 
-        font-size: 1rem; 
-    }
-    
-    header nav {
-        max-width: 100%;
-    }
-    
-    header nav ul {
-        gap: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    
-    header nav ul li a {
-        padding: 8px 15px;
-        font-size: 0.9rem;
-        border-radius: 25px;
-        min-width: 80px;
-        text-align: center;
-    }
-    
-    #home h2 { font-size: 2.5rem; }
-    #home p { font-size: 1.4rem; }
-    #home button { padding: 15px 30px; font-size: 1.1rem; }
-    
-    .projetos-grid { 
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .projeto { padding: 30px 20px; }
-    
-    #cartinha { 
-        padding: 30px 20px;
-        margin: 60px 20px;
-    }
-    
-    #sobre-mim {
-        min-height: calc(100vh - 100px);
-        padding: 120px 0 60px 0; /* Padding extra no topo para mobile */
-    }
-    
-    #sobre-mim .container {
-        padding: 0 15px;
-    }
-    
-    #sobre-mim h2, #projetos h2, #contato h2 { font-size: 2.5rem; }
-    #sobre-mim p, #projetos p, #contato p { font-size: 1.2rem; }
-    #sobre-mim p { padding: 20px; }
-    #sobre-mim strong { font-size: 1.4rem; }
-    
-    /* Timeline responsiva */
-    .timeline {
-        margin: 30px auto;
-        padding: 0 10px;
-    }
-    
-    .timeline::before {
-        left: 20px;
-        transform: none;
-    }
-    
-    .timeline-item {
-        flex-direction: column !important;
-        align-items: flex-start;
-        margin-left: 40px;
-        margin-bottom: 30px;
-    }
-    
-    .timeline-item::before {
-        left: -30px;
-        top: 25px;
-        transform: none;
-    }
-    
-    .timeline-item .date {
-        flex: none;
-        width: 100%;
-        margin-bottom: 10px;
-        font-size: 1rem;
-        padding: 10px;
-    }
-    
-    .timeline-item .content {
-        flex: none;
-        width: 100%;
-        margin: 0;
-        padding: 15px;
-    }
-    
-    .timeline-item .content h3 {
-        font-size: 1.2rem;
-        margin-bottom: 8px;
-    }
-    
-    .timeline-item .content p {
-        font-size: 0.95rem;
-        line-height: 1.5;
-    }
-    
-    .love-message {
-        margin: 30px auto 0;
-        padding: 20px;
-    }
-    
-    .love-message p {
-        font-size: 1.1rem;
-    }
-    
-    footer {
-        padding: 30px 0;
-        font-size: 1rem;
-    }
-    
-    footer .container {
-        padding: 0 15px;
-    }
+.spotify-header-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
-@media (max-width: 480px) {
-    body {
-        padding-top: 90px; /* Header ainda menor em celulares */
-    }
-    
-    header {
-        padding: 12px 0;
-    }
-    
-    header .container {
-        padding: 0 10px;
-    }
-    
-    header h1 { 
-        font-size: 1.6rem; 
-        letter-spacing: 1px;
-        margin-bottom: 10px;
-    }
-    
-    header h1::after { 
-        right: -20px; 
-        font-size: 0.9rem; 
-    }
-    
-    header nav ul {
-        gap: 4px;
-    }
-    
-    header nav ul li a {
-        padding: 6px 12px;
-        font-size: 0.8rem;
-        border-radius: 20px;
-        min-width: 70px;
-    }
-    
-    #home h2 { font-size: 2.2rem; }
-    #home p { font-size: 1.2rem; }
-    #home button { padding: 12px 25px; font-size: 1rem; }
-    
-    .projeto { padding: 25px 15px; }
-    
-    #cartinha { 
-        padding: 25px 15px;
-        margin: 40px 15px;
-    }
-    
-    #sobre-mim {
-        min-height: calc(100vh - 90px);
-        padding: 110px 0 40px 0; /* Padding extra no topo para celular */
-    }
-    
-    #sobre-mim .container {
-        padding: 0 10px;
-    }
-    
-    #sobre-mim h2, #projetos h2, #contato h2 { font-size: 2.2rem; }
-    #sobre-mim p, #projetos p, #contato p { font-size: 1.1rem; }
-    #sobre-mim p { padding: 15px; }
-    #sobre-mim strong { font-size: 1.3rem; }
-    
-    /* Timeline responsiva para celular */
-    .timeline {
-        margin: 20px auto;
-        padding: 0 5px;
-    }
-    
-    .timeline::before {
-        left: 12px;
-    }
-    
-    .timeline-item {
-        margin-left: 25px;
-        margin-bottom: 25px;
-    }
-    
-    .timeline-item::before {
-        left: -20px;
-        top: 20px;
-        width: 14px;
-        height: 14px;
-    }
-    
-    .timeline-item .date {
-        font-size: 0.9rem;
-        padding: 8px 6px;
-        margin-bottom: 8px;
-    }
-    
-    .timeline-item .content {
-        padding: 12px;
-    }
-    
-    .timeline-item .content h3 {
-        font-size: 1.1rem;
-        margin-bottom: 6px;
-    }
-    
-    .timeline-item .content p {
-        font-size: 0.9rem;
-        line-height: 1.4;
-    }
-    
-    .love-message {
-        margin: 25px auto 0;
-        padding: 15px;
-    }
-    
-    .love-message p {
-        font-size: 1rem;
-    }
-    
-    footer {
-        padding: 25px 0;
-        font-size: 0.9rem;
-    }
-    
-    footer .container {
-        padding: 0 10px;
-    }
+.spotify-bar-title {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
-@media (max-width: 320px) {
-    body {
-        padding-top: 80px; /* Header mínimo em telas muito pequenas */
+.spotify-bar-icons {
+    color: #b3b3b3;
+    font-size: 1.2rem;
+}
+
+.spotify-album-art {
+    width: 220px;
+    height: 220px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(30,215,96,0.15);
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spotify-album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.spotify-music-info {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.spotify-music-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.spotify-music-artist {
+    color: #1ed760;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.spotify-progress-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #b3b3b3;
+    margin-bottom: 12px;
+}
+
+.spotify-progress-bar .bar-bg {
+    flex: 1;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.spotify-progress-bar .bar-fg {
+    height: 100%;
+    background: linear-gradient(90deg, #1ed760, #1db954);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.spotify-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 8px;
+}
+
+.spotify-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    padding: 0 8px;
+}
+
+.spotify-btn-play {
+    color: #1ed760;
+    font-size: 2.6rem;
+    background: #fff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(30,215,96,0.15);
+    border: 4px solid #1ed760;
+    margin: 0 8px;
+}
+
+.spotify-btn:active {
+    transform: scale(0.95);
+}
+
+/* ===== STORIES SOBRE O CASAL ===== */
+.stories-section {
+    background: linear-gradient(135deg, #191414 0%, #1ed760 100%);
+    padding: 32px 0 40px 0;
+    width: 100vw;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.stories-title {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-align: left;
+    width: 100%;
+    max-width: 420px;
+    padding-left: 12px;
+}
+
+.stories-list {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    overflow-x: auto;
+    width: 100vw;
+    max-width: 420px;
+    padding: 0 12px;
+    scrollbar-width: none;
+}
+.stories-list::-webkit-scrollbar { display: none; }
+
+.story-card {
+    min-width: 90px;
+    max-width: 110px;
+    background: rgba(25,20,20,0.85);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(30,215,96,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px 10px 8px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: 2px solid #1ed76033;
+}
+.story-card:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 8px 32px rgba(30,215,96,0.18);
+    border-color: #1ed760;
+}
+.story-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 8px;
+    border: 3px solid #1ed760;
+    box-shadow: 0 2px 8px rgba(30,215,96,0.10);
+}
+.story-name {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+.story-desc {
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* ===== QR CODE SECTION ===== */
+.qr-section {
+    background: linear-gradient(135deg, #191414 0%, #1ed760 100%);
+    border-radius: 24px;
+    margin: 32px auto 32px auto;
+    max-width: 420px;
+    width: 95vw;
+    padding: 32px 0 24px 0;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(30,215,96,0.10);
+}
+.qr-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.qr-code {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 12px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(30,215,96,0.10);
+}
+.qr-description {
+    color: #fff;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 600px) {
+    .spotify-player-big {
+        max-width: 98vw;
+        padding: 18px 4vw 18px 4vw;
     }
-    
-    header {
-        padding: 10px 0;
-    }
-    
-    header .container {
-        padding: 0 8px;
-    }
-    
-    header h1 { 
-        font-size: 1.4rem; 
-        letter-spacing: 1px;
-        margin-bottom: 8px;
-    }
-    
-    header h1::after { 
-        right: -18px; 
-        font-size: 0.8rem; 
-    }
-    
-    header nav ul {
-        gap: 3px;
-    }
-    
-    header nav ul li a {
-        padding: 5px 10px;
-        font-size: 0.75rem;
+    .spotify-album-art {
+        width: 150px;
+        height: 150px;
         border-radius: 18px;
-        min-width: 60px;
     }
-    
-    #home h2 { font-size: 2rem; }
-    #home p { font-size: 1.1rem; }
-    #home button { padding: 10px 20px; font-size: 0.9rem; }
-    
-    .projeto { padding: 20px 10px; }
-    
-    #cartinha { 
-        padding: 20px 10px;
-        margin: 30px 10px;
+    .stories-list {
+        max-width: 98vw;
+        padding: 0 2vw;
     }
-    
-    #sobre-mim {
-        min-height: calc(100vh - 80px);
-        padding: 100px 0 30px 0; /* Padding extra no topo para telas muito pequenas */
+    .stories-title {
+        max-width: 98vw;
+        padding-left: 2vw;
     }
-    
-    #sobre-mim .container {
-        padding: 0 8px;
+    .qr-section {
+        max-width: 98vw;
+        padding: 18px 0 14px 0;
     }
-    
-    #sobre-mim h2, #projetos h2, #contato h2 { font-size: 2rem; }
-    #sobre-mim p, #projetos p, #contato p { font-size: 1rem; }
-    #sobre-mim p { padding: 12px; }
-    #sobre-mim strong { font-size: 1.2rem; }
-    
-    /* Timeline responsiva para telas muito pequenas */
-    .timeline {
-        margin: 15px auto;
-        padding: 0 3px;
+}
+
+@media (max-width: 400px) {
+    .spotify-player-big {
+        padding: 8px 0 8px 0;
     }
-    
-    .timeline::before {
-        left: 10px;
+    .spotify-album-art {
+        width: 110px;
+        height: 110px;
+        border-radius: 12px;
     }
-    
-    .timeline-item {
-        margin-left: 20px;
-        margin-bottom: 20px;
+    .story-card {
+        min-width: 70px;
+        max-width: 80px;
+        padding: 8px 2px 8px 2px;
     }
-    
-    .timeline-item::before {
-        left: -18px;
-        top: 18px;
-        width: 12px;
-        height: 12px;
-    }
-    
-    .timeline-item .date {
-        font-size: 0.85rem;
-        padding: 6px 4px;
-        margin-bottom: 6px;
-    }
-    
-    .timeline-item .content {
-        padding: 10px;
-    }
-    
-    .timeline-item .content h3 {
-        font-size: 1rem;
-        margin-bottom: 5px;
-    }
-    
-    .timeline-item .content p {
-        font-size: 0.85rem;
-        line-height: 1.3;
-    }
-    
-    .love-message {
-        margin: 20px auto 0;
-        padding: 12px;
-    }
-    
-    .love-message p {
-        font-size: 0.9rem;
-    }
-    
-    footer {
-        padding: 20px 0;
-        font-size: 0.8rem;
-    }
-    
-    footer .container {
-        padding: 0 8px;
+    .story-img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
     }
 }
