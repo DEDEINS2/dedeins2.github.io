@@ -1,0 +1,424 @@
+/* ==========================================================
+   cartas.css · "Cartas para Nene"
+   Envelopes de papel com selo de cera amarelo-estrela e forro
+   da Noite Estrelada; a carta abre num papel artesanal.
+   ========================================================== */
+
+.cartas-page {
+  padding-top: clamp(104px, 10vw, 132px);
+  padding-bottom: clamp(64px, 9vw, 120px);
+  overflow-x: clip; /* o luar atrás do envelope não pode criar rolagem lateral */
+}
+
+/* ---------- abertura da página ---------- */
+.cartas-intro {
+  text-align: center;
+  max-width: 62rem;
+}
+.cartas-intro h1 {
+  font-size: var(--t-xxl);
+  font-style: italic;
+  font-weight: 420;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  color: var(--halo);
+  text-shadow: 0 0 42px rgba(245, 201, 58, .22);
+}
+.cartas-intro p {
+  margin: 1.1rem auto 0;
+  max-width: 30em;
+  color: var(--text-soft);
+  font-size: var(--t-md);
+  font-weight: 340;
+  line-height: 1.5;
+}
+
+/* ---------- a pilha de cartas ---------- */
+.cartas {
+  --env-w: min(100cqi, 520px);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 6vw, 72px);
+  margin-top: clamp(24px, 4vw, 40px);
+}
+.carta {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-margin-top: 96px;
+}
+/* espaço para a aba aberta não invadir o que vem antes */
+.js .carta { padding-top: calc(var(--env-w) * .3); }
+
+.cartas-rodape {
+  margin: clamp(56px, 8vw, 96px) auto 0;
+  text-align: center;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--text-soft);
+  opacity: .8;
+}
+
+/* ==========================================================
+   ENVELOPE (montado pelo cartas.js a partir do <template>)
+   ========================================================== */
+.envelope {
+  position: relative;
+  display: block;
+  width: var(--env-w);
+  container-type: inline-size;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope:focus-visible { outline: none; }
+.envelope:focus-visible .envelope__corpo {
+  outline: 2px solid var(--star);
+  outline-offset: 8px;
+}
+
+/* luar quente atrás do envelope */
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: -22% -18% -30%;
+  background: radial-gradient(closest-side, rgba(251, 234, 160, .2), rgba(245, 201, 58, .06) 55%, transparent 78%);
+  pointer-events: none;
+  transition: opacity .6s var(--ease-out);
+}
+
+.envelope__corpo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  perspective: 1600px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(42, 31, 20, .25), 0 30px 60px -24px rgba(0, 0, 0, .7), 0 12px 24px -12px rgba(0, 0, 0, .45);
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+.carta:not(.is-shown) .envelope:hover .envelope__corpo {
+  transform: translateY(-5px) rotate(-.4deg);
+  box-shadow: 0 2px 0 rgba(42, 31, 20, .25), 0 42px 70px -26px rgba(0, 0, 0, .75), 0 16px 30px -14px rgba(0, 0, 0, .5);
+}
+.envelope:active .envelope__corpo { transform: translateY(-1px) scale(.995); transition-duration: .15s; }
+
+.envelope__corpo > span { position: absolute; display: block; }
+.envelope__corpo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.envelope__fundo { inset: 0; z-index: 0; border-radius: 4px; overflow: hidden; }
+
+/* a pontinha da carta lá dentro */
+.envelope__espiada {
+  left: 7%; right: 7%; top: 6%; height: 82%;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(42, 31, 20, .08), transparent 18%),
+    var(--paper);
+  border-radius: 2px;
+  padding: 9% 10% 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, .35) inset;
+}
+.envelope__espiada span {
+  display: block;
+  height: 2px;
+  margin-bottom: 9%;
+  border-radius: 2px;
+  background: rgba(42, 31, 20, .2);
+}
+.envelope__espiada span:nth-child(1) { width: 46%; height: 3px; background: rgba(33, 71, 160, .45); }
+.envelope__espiada span:nth-child(2) { width: 88%; }
+.envelope__espiada span:nth-child(3) { width: 80%; }
+.envelope__espiada span:nth-child(4) { width: 64%; }
+
+.envelope__bolso { inset: 0; z-index: 2; }
+
+.envelope__aba {
+  left: 0; right: 0; top: 0;
+  height: 60%;
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform .6s var(--ease-out);
+}
+.carta:not(.is-shown) .envelope:hover .envelope__aba { transform: rotateX(9deg); }
+.envelope__aba > span {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.envelope__aba-dentro { transform: rotateX(180deg); }
+
+/* carimbo do correio com a data da carta */
+.envelope__carimbo {
+  left: 6%; bottom: 9%;
+  z-index: 4;
+  width: 17%;
+  aspect-ratio: 1;
+  display: grid !important;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(33, 71, 160, .5);
+  box-shadow: 0 0 0 4px transparent, 0 0 0 5px rgba(33, 71, 160, .28);
+  color: rgba(33, 71, 160, .68);
+  transform: rotate(-14deg);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(9px, 2.3cqi, 12px);
+  line-height: 1.05;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.envelope__carimbo::after {
+  /* ondas do carimbo */
+  content: "";
+  position: absolute;
+  left: 92%; top: 30%;
+  width: 90%; height: 40%;
+  background: repeating-linear-gradient(to bottom, rgba(33, 71, 160, .4) 0 2px, transparent 2px 7px);
+  -webkit-mask: linear-gradient(to right, #000, transparent);
+          mask: linear-gradient(to right, #000, transparent);
+  border-radius: 40%;
+}
+
+.envelope__titulo {
+  left: 25%; right: 5%; bottom: 10%;
+  z-index: 4;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: clamp(.95rem, 4.6cqi, 1.5rem);
+  line-height: 1.1;
+  color: var(--paper-ink);
+  text-align: center;
+  transform: rotate(-2deg);
+  opacity: .88;
+}
+
+.envelope__selo {
+  left: 50%; top: 59%;
+  z-index: 5;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 5px rgba(60, 30, 5, .45));
+  transition: transform .5s var(--ease-out), filter .5s var(--ease-out);
+}
+.carta:not(.is-shown) .envelope:hover .envelope__selo {
+  transform: translate(-50%, -54%) scale(1.04);
+  filter: drop-shadow(0 6px 10px rgba(60, 30, 5, .45)) drop-shadow(0 0 14px rgba(245, 201, 58, .45));
+}
+.selo-metade { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.envelope__dica {
+  margin-top: 22px;
+  font-size: 1.6rem;
+  color: var(--halo);
+  opacity: .85;
+  animation: dica-respira 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes dica-respira { 50% { opacity: .5; } }
+
+/* ==========================================================
+   O PAPEL DA CARTA (sem JS é só isto: a carta inteira, legível)
+   ========================================================== */
+.carta__papel {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(40px, 7vw, 88px) clamp(24px, 7vw, 92px) clamp(36px, 6vw, 72px);
+  color: var(--paper-ink);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+/* o papel em si: grão, vinco das dobras, borda artesanal */
+.carta__papel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  background:
+    linear-gradient(to bottom, transparent calc(33.3% - 1px), rgba(42, 31, 20, .07) 33.3%, rgba(255, 255, 255, .28) calc(33.3% + 1.5px), transparent calc(33.3% + 5px)),
+    linear-gradient(to bottom, transparent calc(66.6% - 1px), rgba(42, 31, 20, .07) 66.6%, rgba(255, 255, 255, .28) calc(66.6% + 1.5px), transparent calc(66.6% + 5px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 .32 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(160, 110, 40, .2) 100%),
+    var(--paper);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .75), 0 14px 30px -14px rgba(0, 0, 0, .5);
+  filter: url(#deckle);
+}
+/* estrelinha pintada no canto */
+.carta__papel::after {
+  content: "";
+  position: absolute;
+  top: clamp(14px, 3vw, 30px);
+  right: clamp(14px, 3vw, 30px);
+  width: clamp(40px, 7vw, 62px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23fbeaa0' opacity='.55'/%3E%3Cpath d='M32 10c13 0 22 10 21 22S42 52 31 51 14 42 15 32s9-15 17-14 12 7 11 13-6 9-11 8' fill='none' stroke='%23d08a2a' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M12 22c4-6 9-10 15-12M50 44c-3 5-8 9-13 11' fill='none' stroke='%232147a0' stroke-width='2.4' stroke-linecap='round' opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f5c93a'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(8deg);
+}
+
+.carta__titulo {
+  max-width: calc(100% - 56px);
+  margin-bottom: 1.3em;
+  font-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
+  font-weight: 560;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+  letter-spacing: .015em;
+  line-height: 1.12;
+  color: #1f4398;
+  outline: none;
+}
+
+.carta__texto { max-width: 34em; }
+.carta__texto p {
+  margin: 0 0 1.05em;
+  font-size: clamp(1.1875rem, 1.1rem + .3vw, 1.3125rem);
+  font-weight: 380;
+  line-height: 1.78;
+  hyphens: manual;
+}
+.carta__texto p:first-child {
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.2rem + .5vw, 1.6rem);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  margin-bottom: .9em;
+}
+
+.carta__assinatura {
+  margin: 1.8em 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--f-hand);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.2rem);
+  line-height: 1.15;
+  text-align: right;
+  color: #3a2a1a;
+  transform: rotate(-2.5deg);
+  transform-origin: right center;
+}
+
+/* trecho em destaque: grifado com uma pincelada amarelo-estrela */
+.carta__papel strong {
+  font-weight: 560;
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: #2a1a08;
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  background:
+    linear-gradient(100deg, rgba(245, 201, 58, 0) 0, rgba(245, 201, 58, .5) 3%, rgba(251, 226, 122, .55) 60%, rgba(245, 201, 58, .38) 97%, rgba(245, 201, 58, 0) 100%)
+    0 72% / 100% 58% no-repeat;
+}
+
+/* recadinho final, depois da assinatura */
+.carta__ps {
+  margin: clamp(28px, 4vw, 40px) 0 0;
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px dashed rgba(42, 31, 20, .28);
+  font-size: clamp(1.25rem, 1.1rem + .6vw, 1.55rem);
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.carta__dobrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(42, 31, 20, .38);
+  background: rgba(255, 255, 255, .18);
+  color: var(--paper-ink);
+  font-family: var(--f-display);
+  font-size: var(--t-sm);
+  font-weight: 560;
+  cursor: pointer;
+  transition: background .3s, border-color .3s, transform .3s var(--ease-out);
+}
+.carta__dobrar svg { width: 20px; height: 20px; }
+.carta__dobrar:hover { background: rgba(255, 255, 255, .4); border-color: rgba(42, 31, 20, .65); transform: translateY(-1px); }
+.carta__dobrar:focus-visible { outline-color: #1f4398; }
+
+/* ---------- com JS: fechado = envelope; aberto = carta sobre o envelope ----------
+   .is-shown  -> o papel existe na página (o GSAP anima o resto)
+   .is-open   -> estado aberto estático (sem GSAP ou com movimento reduzido) */
+.js .carta__papel { display: none; }
+.js .carta.is-shown .carta__papel {
+  display: block;
+  margin-top: calc(var(--env-w) * .625 * -.4);
+}
+.carta.is-open .envelope__aba { transform: rotateX(180deg); z-index: 0; }
+.carta.is-open .envelope__espiada { transform: translateY(-58%); opacity: 0; }
+.carta.is-open .selo-metade,
+.carta.is-open .envelope__sombra-aba { opacity: 0; }
+.carta.is-shown .envelope__aba,
+.carta.is-shown .envelope__selo { transition: none; }
+.carta.is-shown .envelope__dica { opacity: 0; animation: none; transition: opacity .3s; }
+.carta.is-shown .envelope:hover .envelope__corpo { transform: none; }
+
+/* vincos da carta dobrada em três: somem quando ela se abre */
+.carta__dobras { display: none; }
+.js .carta__dobras {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(to bottom, rgba(42, 31, 20, 0) 22%, rgba(42, 31, 20, .22) 33.3%, rgba(255, 250, 230, .5) 33.6%, rgba(42, 31, 20, 0) 44%),
+    linear-gradient(to bottom, rgba(42, 31, 20, 0) 55%, rgba(42, 31, 20, .22) 66.6%, rgba(255, 250, 230, .5) 66.9%, rgba(42, 31, 20, 0) 77%),
+    linear-gradient(to bottom, rgba(239, 227, 194, .9), rgba(239, 227, 194, .9));
+}
+/* durante a animação o filtro da borda fica desligado (fluidez) */
+.carta.is-animating .carta__papel::before { filter: none; }
+
+/* sem JS: cartas uma embaixo da outra */
+.carta + .carta { margin-top: 0; }
+
+/* a carta mais nova (a primeira) ganha o envelope maior; as antigas ficam menores */
+.carta:not(:first-child) { --env-w: min(100cqi, 400px); }
+
+/* várias cartas: a pilha fica levemente torta, como em cima da mesa */
+.carta:nth-child(even):not(:only-child) .envelope { rotate: 1.4deg; }
+.carta:nth-child(odd):not(:only-child):not(:first-child) .envelope { rotate: -1.1deg; }
+@media (min-width: 700px) {
+  .carta:nth-child(even):not(:only-child) .envelope { translate: 6% 0; }
+  .carta:nth-child(odd):not(:only-child):not(:first-child) .envelope { translate: -6% 0; }
+}
+@media (max-width: 699px) {
+  .carta:not(:first-child) { --env-w: min(100cqi - 24px, 400px); }
+}
+/* o "toque pra abrir" só aparece na primeira, pra não repetir */
+.carta:not(:first-child) .envelope__dica { display: none; }
+
+@media (max-width: 520px) {
+  .envelope__dica { font-size: 1.45rem; }
+  .carta__titulo { max-width: calc(100% - 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope__dica { animation: none; }
+  .carta:not(.is-shown) .envelope:hover .envelope__corpo,
+  .carta:not(.is-shown) .envelope:hover .envelope__aba { transform: none; }
+}

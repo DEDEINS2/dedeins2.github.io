@@ -1,46 +1,183 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neneins S2 - Conto de Amor</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conto de Amor · Neneins</title>
+  <meta name="description" content="Bem-vindo ao Conto de Amor dos Neneins: o cantinho do céu de Felipe e Vittorya, com a nossa história, as nossas datas, as cartas e a nossa música.">
+  <meta name="theme-color" content="#081634">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23081634'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5c93a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbeaa0' stroke-width='1.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body>
-    <!-- Cabeçalho -->
-    <header>
-        <div class="container">
-            <h1>Neneins S2</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="sobre.html">Curiosidades</a></li>
-                    <li><a href="projetos.html">Cartas para Nene</a></li>
-                    <li><a href="contato.html">História de Amor</a></li>
-                    <li><a href="spotify.html">Spotify</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<body class="home">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Seção Principal -->
-    <section id="home">
-        <div class="container">
-            <h2>Bem-vindo ao <br>Conto de Amor dos Neneins</br></h2>
-            <p>
-                Bem-vindo ao mundo mágico das cartas de amor dos Neneins! Aqui, compartilhamos nossa história, 
-                nossos momentos mais preciosos e a essência do nosso carinho. 
-                <br><b>Clique no botão abaixo</b> para conhecer os detalhes dessa jornada repleta de amor e cumplicidade.</br>
-            </p>
-            <a href="contato.html"><button>Ver História de Amor</button></a>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Neneins, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f5c93a"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#fbeaa0" stroke-width="1.6" stroke-dasharray="6 3.5" stroke-linecap="round"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#6b9be0" stroke-width="1.2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+        Neneins
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Nossas datas</a></li>
+        <li><a href="contato.html">Nossa história</a></li>
+        <li><a href="projetos.html">Cartas</a></li>
+        <li><a href="spotify.html">Nosso Wrapped</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page">
+
+    <!-- ============ céu de abertura ============ -->
+    <section class="hero" data-sky="hero" data-land aria-labelledby="hero-title">
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner wrap">
+        <p class="hero__kicker" data-enter style="--d:150">Bem-vindo ao Conto de Amor dos Neneins</p>
+
+        <h1 class="hero__title" id="hero-title" aria-label="Felipe e Vittorya">
+          <span class="hero__name hero__name--a" aria-hidden="true"><span class="l" style="--i:0">F</span><span class="l" style="--i:1">e</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">i</span><span class="l" style="--i:4">p</span><span class="l" style="--i:5">e</span></span>
+          <span class="hero__amp" aria-hidden="true">
+            <svg class="hero__swirl" viewBox="0 0 240 200" focusable="false">
+              <path pathLength="1" d="M18 150 C 6 92, 58 26, 128 34 C 196 42, 222 110, 176 146 C 138 176, 86 150, 96 112 C 104 84, 146 80, 154 106 C 160 126, 140 138, 128 128"/>
+              <path class="hero__swirl-thin" pathLength="1" d="M40 172 C 90 196, 170 190, 214 150"/>
+            </svg>
+            <span class="hero__amp-glyph">&amp;</span>
+          </span>
+          <span class="hero__name hero__name--b" aria-hidden="true"><span class="l" style="--i:7">V</span><span class="l" style="--i:8">i</span><span class="l" style="--i:9">t</span><span class="l" style="--i:10">t</span><span class="l" style="--i:11">o</span><span class="l" style="--i:12">r</span><span class="l" style="--i:13">y</span><span class="l" style="--i:14">a</span></span>
+        </h1>
+
+        <p class="hero__lede" data-enter style="--d:1500">Um pedacinho do céu só nosso, pintado com a nossa história, as nossas datas, as cartas e a nossa música.</p>
+        <div class="hero__actions" data-enter style="--d:1700">
+          <a class="btn" href="contato.html">Ler nossa história</a>
         </div>
+      </div>
+
+      <p class="hero__hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 14c0-5 4-9 9-9 4 0 7 3 7 6.5S17.5 17 14.5 17 10 15 10 12.5 12 9 14 10"/></svg>
+        <span class="hint--mouse">passe o mouse pelo céu</span>
+        <span class="hint--touch">passe o dedo pelo céu</span>
+      </p>
     </section>
 
-    <!-- Rodapé -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024-2025 Neneins S2. Todos os direitos reservados.</p>
+    <!-- ============ noites juntos ============ -->
+    <section class="nights" aria-labelledby="nights-title">
+      <div class="wrap nights__grid">
+        <div class="nights__text">
+          <h2 id="nights-title" class="nights__title">
+            <span class="nights__num" data-days data-count>1.664</span>
+            <span class="nights__label">noites sob o mesmo céu</span>
+          </h2>
+          <p class="nights__body">Desde 9 de maio de 2022, o dia do pedido, já são <span data-time-together>4 anos e 6 meses</span> de Neneins. Cada pontinho de luz aqui é um desses dias, girando do primeiro, lá no meio, até hoje.</p>
+          <p class="nights__note hand">a estrela que pisca na ponta é hoje</p>
+          <ul class="nights__legend">
+            <li><span class="dot dot--day" aria-hidden="true"></span>um dia nosso</li>
+            <li><span class="dot dot--month" aria-hidden="true"></span>todo dia 9</li>
+            <li><span class="dot dot--year" aria-hidden="true"></span>cada aniversário de namoro</li>
+          </ul>
         </div>
-    </footer>
+
+        <div class="nights__sky" data-spiral>
+          <canvas aria-hidden="true"></canvas>
+          <p class="nights__tip" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ a pintura ============ -->
+    <section class="portrait" aria-labelledby="portrait-title">
+      <div class="wrap portrait__grid">
+        <figure class="portrait__figure">
+          <div class="frame">
+            <div class="frame__canvas">
+              <img src="fotodede.jpeg" width="1600" height="1200" loading="lazy" decoding="async"
+                   alt="Vittorya, de boina branca, e Felipe, de moletom cinza, olhando um para o outro e sorrindo debaixo de arcos de flores cor-de-rosa e luzinhas acesas, num fim de tarde.">
+            </div>
+          </div>
+          <figcaption class="plaque">
+            <span class="plaque__title">Os Neneins sob as flores</span>
+            <span class="plaque__meta">amor sobre tela, desde 2022</span>
+          </figcaption>
+        </figure>
+
+        <div class="portrait__text">
+          <h2 id="portrait-title">Nossos momentos mais preciosos</h2>
+          <p>Bem-vindo ao mundo mágico das cartas de amor dos Neneins! Aqui, compartilhamos nossa história, nossos momentos mais preciosos e a essência do nosso carinho.</p>
+          <p><b>Clique no botão abaixo</b> para conhecer os detalhes dessa jornada repleta de amor e cumplicidade.</p>
+          <a class="btn btn--ghost" href="contato.html">Ver história de amor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ constelação dos capítulos ============ -->
+    <section class="chapters" aria-labelledby="chapters-title">
+      <div class="wrap">
+        <div class="chapters__head">
+          <h2 id="chapters-title">Os capítulos do nosso conto</h2>
+          <p>Escolha uma estrela e entre.</p>
+        </div>
+
+        <div class="chapters__map" data-constellation>
+          <svg class="chapters__lines" aria-hidden="true" focusable="false"><defs><mask id="chapters-mask" maskUnits="userSpaceOnUse"></mask></defs><path class="chapters__path" mask="url(#chapters-mask)"/></svg>
+          <ul class="chapters__list">
+            <li class="chapter chapter--a">
+              <a href="sobre.html">
+                <span class="chapter__star" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="27"/><circle class="ring" cx="30" cy="30" r="19"/><circle class="core" cx="30" cy="30" r="9"/></svg></span>
+                <span class="chapter__body">
+                  <span class="chapter__title">Nossas datas</span>
+                  <span class="chapter__desc">Do primeiro encontro à primeira praia, os dias que viraram estrelas.</span>
+                </span>
+              </a>
+            </li>
+            <li class="chapter chapter--b">
+              <a href="contato.html">
+                <span class="chapter__star" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="27"/><circle class="ring" cx="30" cy="30" r="19"/><circle class="core" cx="30" cy="30" r="9"/></svg></span>
+                <span class="chapter__body">
+                  <span class="chapter__title">Nossa história</span>
+                  <span class="chapter__desc">Uma brincadeira entre amigos num 15 de março, e tudo o que veio depois.</span>
+                </span>
+              </a>
+            </li>
+            <li class="chapter chapter--c">
+              <a href="projetos.html">
+                <span class="chapter__star" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="27"/><circle class="ring" cx="30" cy="30" r="19"/><circle class="core" cx="30" cy="30" r="9"/></svg></span>
+                <span class="chapter__body">
+                  <span class="chapter__title">Cartas</span>
+                  <span class="chapter__desc">As cartinhas do Dede para a Nene, escritas do jeitinho dele.</span>
+                </span>
+              </a>
+            </li>
+            <li class="chapter chapter--d">
+              <a href="spotify.html">
+                <span class="chapter__star" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="27"/><circle class="ring" cx="30" cy="30" r="19"/><circle class="core" cx="30" cy="30" r="9"/></svg></span>
+                <span class="chapter__body">
+                  <span class="chapter__title">Nosso Wrapped</span>
+                  <span class="chapter__desc">Amor e Fé, do Hungria, e a nossa retrospectiva no estilo Spotify.</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="hand">Felipe &amp; Vittorya</span>
+      <span>Neneins S2, desde 9 de maio de 2022. <span data-year></span>.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/sky.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

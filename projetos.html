@@ -1,50 +1,223 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartas de Amor dos Neneins</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartas para Nene · Neneins</title>
+  <meta name="description" content="Cartas de amor do Dede para a Nene, guardadas em envelopes com selo de estrela.">
+  <meta name="theme-color" content="#081634">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23081634'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5c93a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbeaa0' stroke-width='1.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/cartas.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Cartas de Amor dos Neneins</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="sobre.html">Curiosidades</a></li>
-                    <li><a href="projetos.html">Cartas para nene</a></li>
-                    <li><a href="spotify.html">Spotify</a></li>
-                    <li><a href="contato.html">Historia de amo</a></li>
-                </ul>
-            </nav>
-        </div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div data-sky="ambient" data-fixed></div>
+
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Neneins, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f5c93a"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#fbeaa0" stroke-width="1.6" stroke-dasharray="6 3.5" stroke-linecap="round"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#6b9be0" stroke-width="1.2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+        Neneins
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Nossas datas</a></li>
+        <li><a href="contato.html">Nossa história</a></li>
+        <li><a href="projetos.html">Cartas</a></li>
+        <li><a href="spotify.html">Nosso Wrapped</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page cartas-page">
+    <header class="cartas-intro wrap">
+      <h1 data-enter>Cartas para Nene</h1>
+      <p data-enter style="--d:180">Palavras escritas com carinho, guardadas aqui pra você abrir e reler sempre que quiser.</p>
     </header>
 
+    <!-- =====================================================================
+         COMO ADICIONAR UMA NOVA CARTA
+         ---------------------------------------------------------------------
+         1. Copie um bloco <article class="carta"> ... </article> inteiro
+            (do comentário "INÍCIO DA CARTA" até "FIM DA CARTA").
+         2. Cole dentro de <section class="cartas">.
+            Melhor ainda: cole ACIMA da primeira carta, assim a mais nova
+            fica em primeiro lugar, com o envelope maior (e é ela que o
+            link projetos.html#aberta abre).
+         3. Troque:
+              id="..."          -> um nome único, sem espaço nem acento
+                                   (ex.: id="carta-aniversario-2026").
+                                   Dá pra abrir direto pelo link projetos.html#carta-aniversario-2026
+              data-data="..."   -> a data da carta no formato DD/MM/AAAA
+                                   (vira o carimbo do correio no envelope).
+              <h2>              -> o título da carta (aparece escrito no envelope).
+              cada <p>          -> um parágrafo da carta. Pode ter quantos quiser.
+              a assinatura      -> no <p class="carta__assinatura">, use <br> pra pular linha.
+              destaque          -> <strong>texto</strong> vira um trecho grifado de amarelo.
+              recadinho final   -> <p class="carta__ps"> (opcional, pode apagar).
+         4. Pronto. O envelope, o selo de cera e a animação de abrir são
+            criados sozinhos pelo arquivo assets/js/cartas.js.
+         Dica: projetos.html#aberta abre a primeira carta direto.
+         ===================================================================== -->
+    <section class="cartas wrap" aria-label="Cartas guardadas" data-enter style="--d:340">
 
-    <section id="cartinha">
-        <div class="container">
-            <h2>CARTAS DE AMO 📩</h2>
+      <!-- ============ INÍCIO DA CARTA ============ -->
+      <article class="carta" id="carta-novo-site" data-data="28/11/2026">
+        <div class="carta__papel">
+          <h2 class="carta__titulo">Para minha Bubu, meu amor todinho ❤️🥺</h2>
+          <div class="carta__texto">
+            <p>Oiiii minha neneim, meu amor, minha princesa ❤️</p>
 
-<!--------------------------------DIVISÃO DE TEXTOS----------------------------------------> 
-<section id="cartinha">
-    <div class="container">
-        <h2>NENEIM BLUE DO AMOR 💕</h2>
-        <p>Oi, meu cheiro 💕</p>
+            <p>Hoje é um dia muito especial pra nós dois, porque tenho uma surpresa muito importante pra te entregar: o nosso novo site do amor dos neneins! 🥺❤️</p>
 
-        <p>estou passando aqui neneim nessa linda sexta pos pagamento de neneins para agradecer vc por tudo que vc sempre faz por mim todos os dias de chamar eu pra ir sua casa e vc cuidar do neneim hihihihi eu amei mt os besos gostosos de neneins  hihihi </p>
+            <p>Talvez vc esteja se perguntando por que eu quis criar mais um cantinho pra nós, mas a verdade é que eu nunca acho que seja demais encontrar novas maneiras de demonstrar o quanto eu te amo. Eu queria construir um lugar que fosse nosso, que guardasse um pouquinho da nossa história, dos nossos sentimentos, das nossas declarações e de tudo aquilo que às vezes a correria do dia a dia não deixa a gente falar.</p>
 
-        <p>nessa semana eu e a neneim tivemos mt mt mt trabalho a fazer muitas demandas e algumas coisas que me desanimou no trabalho e vc sabe do que se trata porem a neneim ela me da grandes forças e incentivos para continuar sendo o melhor.</p>
+            <p>Quero que esse site seja um refúgio nosso, um lugar pra vc entrar quando sentir saudade, quando estiver com o coração apertadinho, quando quiser receber um carinho meu ou simplesmente quando quiser lembrar o quanto é amada. Cada detalhe foi pensado com muito carinho, porque não estou entregando apenas um site, estou entregando mais uma parte do meu amor por vc.</p>
 
-        <p>e a neneim manooo ela e mt foda vei ela e mt inteligente ainda mais quando e sobre o trabalho dela nuuuu e mt perfeito ver ela se destacando colocando as coisas na linha mesmo que vc não tenha mt tempo pra poder fazer tudo o que deve ser feito, vc faz tudo mt bem feito e tenta ao maximo resolver os problemas corre atras muitas das vezes sozinha por conta das cuzonas q tem na area dela mas fazer oq e a vida e a minha neneim e mt foda </p>
+            <p>Minha Bubu, vc é tudinho pra mim. É minha felicidade, minha paz, minha companhia favorita e uma das maiores bênçãos que Deus colocou na minha vida. Eu amo seu jeitinho, seu sorriso, sua voz, suas manias, nossas brincadeiras e até aqueles momentos mais simples que acabam se tornando minhas lembranças favoritas só porque estou vivendo eles com vc.</p>
 
-        <p>hihi e tambem a neneim pintou o cabelo de azul e eu gostei mt mas no começo eu fiquei meio recioso mas no fim eu achei que ficou bem bonito e deu uma outra pesonalidade pro cabelo e a neneim ficou bem feliz nisso eu fiquei feliz agora vamos ver qual sera a proxima cor que ela vai pintar o cabelo hihihihii oto no aguardo </p>
+            <p>Eu quero continuar construindo nossa história, criando novos sonhos, conhecendo lugares, vivendo nossas aventuras e, um dia, olhando pra trás e vendo quantas coisas lindas conseguimos realizar juntinhos. Quero nosso cantinho, nossa família, nossos planos e muitos e muitos anos de declarações, abraços e beijinhos.</p>
 
-        <p>Eu te amo dedein ❤️ </p>
+            <p>E se algum dia vc duvidar do seu valor ou esquecer o quanto é especial, quero que volte aqui e se lembre: existe alguém que te escolhe todos os dias, que tem muito orgulho de vc e que é completamente apaixonado pela mulher incrível que vc é.</p>
 
-        <p>Com todo o meu amor,<br>Seu Neneim / DEDE. 18/07/2025</p>
+            <p>Obrigado por ser minha parceira, minha princesa, minha rainha e meu amor. Obrigado por fazer parte da minha vida e por me permitir fazer parte da sua. Eu espero que esse novo cantinho acompanhe a gente por muito tempo e que ele fique cheio de lembranças lindas, assim como nosso coração.</p>
+
+            <p><strong>Esse site é nosso, mas todo o amor que coloquei nele é todinho seu.</strong> ❤️</p>
+          </div>
+          <p class="carta__assinatura">Com todo amor do mundo,<br>Seu Dudu, que ama infinitamente sua Bubu.</p>
+          <p class="carta__ps"><strong>Eu te amo muito, neneim. Hoje, amanhã e em todos os nossos dias 9.</strong> ❤️🥺</p>
+        </div>
+      </article>
+      <!-- ============ FIM DA CARTA ============ -->
+
+      <!-- ============ INÍCIO DA CARTA ============ -->
+      <article class="carta" id="carta-neneim-blue" data-data="18/07/2025">
+        <div class="carta__papel">
+          <h2 class="carta__titulo">NENEIM BLUE DO AMOR 💕</h2>
+          <div class="carta__texto">
+            <p>Oi, meu cheiro 💕</p>
+
+            <p>estou passando aqui neneim nessa linda sexta pos pagamento de neneins para agradecer vc por tudo que vc sempre faz por mim todos os dias de chamar eu pra ir sua casa e vc cuidar do neneim hihihihi eu amei mt os besos gostosos de neneins  hihihi </p>
+
+            <p>nessa semana eu e a neneim tivemos mt mt mt trabalho a fazer muitas demandas e algumas coisas que me desanimou no trabalho e vc sabe do que se trata porem a neneim ela me da grandes forças e incentivos para continuar sendo o melhor.</p>
+
+            <p>e a neneim manooo ela e mt foda vei ela e mt inteligente ainda mais quando e sobre o trabalho dela nuuuu e mt perfeito ver ela se destacando colocando as coisas na linha mesmo que vc não tenha mt tempo pra poder fazer tudo o que deve ser feito, vc faz tudo mt bem feito e tenta ao maximo resolver os problemas corre atras muitas das vezes sozinha por conta das cuzonas q tem na area dela mas fazer oq e a vida e a minha neneim e mt foda </p>
+
+            <p>hihi e tambem a neneim pintou o cabelo de azul e eu gostei mt mas no começo eu fiquei meio recioso mas no fim eu achei que ficou bem bonito e deu uma outra pesonalidade pro cabelo e a neneim ficou bem feliz nisso eu fiquei feliz agora vamos ver qual sera a proxima cor que ela vai pintar o cabelo hihihihii oto no aguardo </p>
+
+            <p>Eu te amo dedein ❤️ </p>
+          </div>
+          <p class="carta__assinatura">Com todo o meu amor,<br>Seu Neneim / DEDE. 18/07/2025</p>
+        </div>
+      </article>
+      <!-- ============ FIM DA CARTA ============ -->
+
+    </section>
+
+    <p class="cartas-rodape wrap hand" data-enter style="--d:520">ainda tem espaço aqui pra muitas outras cartas</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="hand">Felipe &amp; Vittorya</span>
+      <span>Neneins S2, desde 9 de maio de 2022. <span data-year></span>.</span>
     </div>
-</section>
-<!--------------------------------DIVISÃO DE TEXTOS---------------------------------------->
+  </footer>
 
+  <!-- texturas pintadas compartilhadas (papel, pincelada, forro estrelado) -->
+  <svg class="cartas-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- borda de papel artesanal, levemente irregular -->
+      <filter id="deckle" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- pinceladas: ruído esticado na horizontal, como tinta arrastada -->
+      <filter id="pincel" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.12" numOctaves="3" seed="3" result="t"/>
+        <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 -0.75 0.47" result="tinta"/>
+        <feComposite in="tinta" in2="SourceGraphic" operator="in" result="riscos"/>
+        <feBlend in="riscos" in2="SourceGraphic" mode="multiply"/>
+      </filter>
+      <!-- forro do envelope: a Noite Estrelada em miniatura -->
+      <pattern id="forro" width="140" height="120" patternUnits="userSpaceOnUse">
+        <rect width="140" height="120" fill="#0f2a63"/>
+        <path d="M10 30c18-14 40-14 52 0s-6 30-22 24-10-22 4-20" fill="none" stroke="#2c63c4" stroke-width="5" stroke-linecap="round"/>
+        <path d="M72 88c22-16 50-12 60 4" fill="none" stroke="#4a7fd6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 104c16-8 30-8 44 0" fill="none" stroke="#1f4fae" stroke-width="5" stroke-linecap="round"/>
+        <path d="M86 20c12-8 26-6 36 4" fill="none" stroke="#6f9be2" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="104" cy="52" r="9" fill="#fbeaa0" opacity=".28"/>
+        <circle cx="104" cy="52" r="4" fill="#f5c93a"/>
+        <circle cx="30" cy="78" r="2.6" fill="#fbe27a"/>
+        <circle cx="128" cy="112" r="2" fill="#fbe27a"/>
+      </pattern>
+      <radialGradient id="cera" cx="42%" cy="38%" r="65%">
+        <stop offset="0" stop-color="#f7d34e"/>
+        <stop offset=".55" stop-color="#e2a12c"/>
+        <stop offset="1" stop-color="#a8621a"/>
+      </radialGradient>
+      <clipPath id="selo-esq"><path d="M0 0H62L56 20 66 38 54 58 64 78 55 98 61 120H0Z"/></clipPath>
+      <clipPath id="selo-dir"><path d="M62 0H120V120H61L55 98 64 78 54 58 66 38 56 20Z"/></clipPath>
+      <g id="selo-desenho">
+        <path d="M60 6c10-1 15 5 24 6 9 2 17 7 21 15 4 9 2 15 6 23 4 9 2 18-3 25-4 8-3 15-11 21-8 6-16 4-24 9-8 4-16 3-23 1-9-2-15-8-22-12C21 89 12 84 9 74 6 65 9 57 7 48 6 39 12 31 18 24 24 17 30 13 39 10 46 8 51 7 60 6Z" fill="url(#cera)"/>
+        <circle cx="60" cy="61" r="34" fill="none" stroke="#9a5714" stroke-width="3" opacity=".55"/>
+        <circle cx="60" cy="61" r="34" fill="none" stroke="#fde9a0" stroke-width="1.4" opacity=".5" transform="translate(-1.2 -1.4)"/>
+        <path d="M60 41c13 0 21 9 20 20s-10 18-20 17-16-8-15-16 7-12 14-11 10 6 9 11" fill="none" stroke="#8f4e12" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>
+        <path d="M59 40c13 0 21 9 20 20s-10 18-20 17-16-8-15-16 7-12 14-11 10 6 9 11" fill="none" stroke="#fff1bf" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+        <circle cx="61" cy="61" r="4.2" fill="#fff4c9"/>
+        <path d="M34 30c6-6 14-9 22-10" fill="none" stroke="#fff6d2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- modelo do envelope: o cartas.js copia este desenho para cada carta -->
+  <template id="envelope-modelo">
+    <button class="envelope" type="button" aria-expanded="false">
+      <span class="visually-hidden envelope__acao">Abrir a carta</span>
+      <span class="envelope__corpo" aria-hidden="true">
+        <span class="envelope__fundo"><svg viewBox="0 0 800 500" preserveAspectRatio="none"><rect width="800" height="500" fill="url(#forro)"/><rect width="800" height="500" fill="#081634" opacity=".18"/></svg></span>
+        <span class="envelope__espiada"><span></span><span></span><span></span><span></span></span>
+        <span class="envelope__bolso">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="none">
+            <path class="envelope__sombra-aba" d="M0 0 400 292 800 0" fill="none" stroke="#3a2610" stroke-width="22" opacity=".22" style="filter:blur(10px)"/>
+            <path d="M0 0 392 270Q400 276 408 270L800 0V500H0Z" fill="#e6d3a3" filter="url(#pincel)"/>
+            <path d="M0 0 380 282 0 500Z" fill="#dcc590" filter="url(#pincel)"/>
+            <path d="M800 0 420 282 800 500Z" fill="#d8bf88" filter="url(#pincel)"/>
+            <path d="M0 500 384 248Q400 238 416 248L800 500Z" fill="#ead9ad" filter="url(#pincel)"/>
+            <path d="M0 500 384 248Q400 238 416 248L800 500" fill="none" stroke="#7a5a2c" stroke-width="2" opacity=".35"/>
+          </svg>
+        </span>
+        <span class="envelope__aba">
+          <span class="envelope__aba-fora"><svg viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 0H800L414 292Q400 302 386 292Z" fill="#e3cd98" filter="url(#pincel)"/><path d="M0 0 386 292Q400 302 414 292L800 0" fill="none" stroke="#6e4f24" stroke-width="2" opacity=".4"/></svg></span>
+          <span class="envelope__aba-dentro"><svg viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 300H800L414 8Q400 -2 386 8Z" fill="url(#forro)"/><path d="M0 300H800L414 8Q400 -2 386 8Z" fill="#fbeaa0" opacity=".06"/></svg></span>
+        </span>
+        <span class="envelope__carimbo"><span class="envelope__carimbo-data"></span></span>
+        <span class="envelope__titulo"></span>
+        <span class="envelope__selo">
+          <svg class="selo-metade selo-metade--esq" viewBox="0 0 120 120"><g clip-path="url(#selo-esq)"><use href="#selo-desenho"/></g></svg>
+          <svg class="selo-metade selo-metade--dir" viewBox="0 0 120 120"><g clip-path="url(#selo-dir)"><use href="#selo-desenho"/></g></svg>
+        </span>
+      </span>
+    </button>
+    <span class="envelope__dica hand" aria-hidden="true">toque pra abrir</span>
+  </template>
+
+  <template id="dobrar-modelo">
+    <button class="carta__dobrar" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 13l9-5.5M3 7.5V18h18V7.5M3 7.5 12 3l9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      Dobrar e guardar
+    </button>
+  </template>
+
+  <script src="assets/js/sky.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="assets/js/cartas.js"></script>
+</body>
+</html>

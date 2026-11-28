@@ -1,0 +1,490 @@
+/* ==========================================================
+   home.css · Início
+   O céu de abertura, as noites em espiral, a pintura
+   e a constelação dos capítulos.
+   ========================================================== */
+
+/* ---------- céu de abertura ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 96px 0 clamp(96px, 16vh, 160px);
+}
+/* a pintura escurece em direção à página */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to bottom, rgba(8, 22, 52, 0), var(--night));
+  pointer-events: none;
+  z-index: 1;
+}
+/* um véu escuro e macio atrás do texto, para ler sobre os redemoinhos */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 47%, rgba(6, 16, 40, .72) 0%, rgba(6, 16, 40, .5) 45%, rgba(6, 16, 40, 0) 100%),
+    linear-gradient(to bottom, rgba(6, 16, 40, .35), rgba(6, 16, 40, 0) 22%);
+}
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__kicker {
+  margin: 0 0 clamp(10px, 2vh, 22px);
+  font-style: italic;
+  font-size: var(--t-md);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--mist);
+  text-shadow: 0 1px 18px rgba(6, 16, 40, .9);
+}
+
+/* os nomes */
+.hero__title {
+  --size: clamp(5.4rem, 2rem + 9vw, 9.6rem);
+  font-size: var(--size);
+  font-style: italic;
+  font-weight: 420;
+  line-height: .92;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  color: #fbf3dc;
+  display: grid;
+  justify-items: center;
+  text-shadow: 0 2px 40px rgba(6, 16, 40, .85);
+}
+.hero__name {
+  display: block;
+  overflow: hidden;
+  /* espaço para o itálico e as descendentes não serem cortados */
+  padding: .06em .22em .2em;
+  margin: -.06em 0 -.2em;
+}
+.hero__name--a { transform: translateX(-.55em); }
+.hero__name--b { transform: translateX(.45em); }
+.hero__name .l { display: inline-block; }
+
+/* o "e comercial" pintado */
+.hero__amp {
+  position: relative;
+  display: block;
+  height: .74em;
+  width: 1.2em;
+  z-index: 1;
+}
+.hero__amp-glyph {
+  position: absolute;
+  left: 50%; top: 50%;
+  translate: -50% -52%;
+  font-size: 1.32em;
+  font-weight: 330;
+  line-height: 1;
+  color: var(--star);
+  text-shadow: 0 0 .35em rgba(245, 201, 58, .45), 0 2px 30px rgba(6, 16, 40, .7);
+}
+.hero__swirl {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 2.5em;
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--halo);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: .9;
+  filter: drop-shadow(0 0 6px rgba(245, 201, 58, .5));
+}
+.hero__swirl path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero__swirl .hero__swirl-thin { stroke-width: 1.8; stroke: var(--star); opacity: .7; }
+
+.hero__lede {
+  max-width: 34ch;
+  margin: clamp(18px, 3.2vh, 34px) 0 clamp(20px, 3.4vh, 32px);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--text);
+  text-shadow: 0 1px 20px rgba(6, 16, 40, .95);
+}
+
+/* dica para mexer no céu */
+.hero__hint {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 40px);
+  translate: -50% 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-hand);
+  font-size: 1.35rem;
+  color: var(--halo);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s var(--ease-out);
+}
+.hero__hint svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.is-ready .hero__hint { opacity: .85; transition-delay: 2.6s; }
+.is-ready .hero__hint.is-gone { opacity: 0; transition-delay: 0s; transition-duration: .6s; }
+.hint--touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .hint--mouse { display: none; }
+  .hint--touch { display: inline; }
+}
+
+/* ---------- entrada: as letras sobem como pinceladas ---------- */
+.hero__name .l {
+  opacity: 0;
+  transform: translateY(.9em) rotate(9deg) skewX(-12deg);
+  transform-origin: 0 100%;
+}
+.is-ready .hero__name .l {
+  animation: brush-rise 1.25s var(--ease-out) both;
+  animation-delay: calc(280ms + var(--i) * 45ms);
+}
+@keyframes brush-rise {
+  0% { opacity: 0; transform: translateY(.9em) rotate(9deg) skewX(-12deg); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.hero__amp-glyph { opacity: 0; transform: scale(.6) rotate(-25deg); }
+.is-ready .hero__amp-glyph { animation: amp-in 1.3s var(--ease-out) 1.05s both; }
+@keyframes amp-in {
+  from { opacity: 0; transform: scale(.6) rotate(-25deg); }
+  to { opacity: 1; transform: none; }
+}
+.hero__swirl path { stroke-dashoffset: 1; }
+.is-ready .hero__swirl path { animation: swirl-draw 1.6s var(--ease-inout) .85s both; }
+.is-ready .hero__swirl .hero__swirl-thin { animation-delay: 1.25s; }
+@keyframes swirl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- noites sob o mesmo céu ---------- */
+.nights {
+  position: relative;
+  padding: clamp(72px, 12vw, 150px) 0 clamp(64px, 10vw, 120px);
+  background:
+    radial-gradient(closest-side circle at 70% 50%, rgba(33, 71, 160, .3), rgba(8, 22, 52, 0)),
+    var(--night);
+}
+.nights__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+.nights__title { display: grid; gap: .1em; }
+.nights__num {
+  font-size: clamp(4.5rem, 2.2rem + 9vw, 9.5rem);
+  font-weight: 360;
+  font-style: italic;
+  line-height: .9;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  color: var(--star);
+  text-shadow: 0 0 40px rgba(245, 201, 58, .25);
+}
+.nights__label {
+  font-size: var(--t-xl);
+  font-weight: 400;
+  font-style: italic;
+  color: #fbf3dc;
+}
+.nights__body {
+  max-width: 40ch;
+  margin-top: clamp(20px, 3vw, 32px);
+  color: var(--text-soft);
+}
+.nights__note {
+  font-size: 1.6rem;
+  color: var(--halo);
+  margin: 0 0 18px;
+  rotate: -2deg;
+  transform-origin: left;
+}
+.nights__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: var(--t-sm);
+  color: var(--text-soft);
+}
+.nights__legend li { display: inline-flex; align-items: center; gap: 8px; }
+.dot { display: inline-block; border-radius: 50%; }
+.dot--day { width: 4px; height: 4px; background: var(--cerulean); }
+.dot--month { width: 7px; height: 7px; background: var(--halo); }
+.dot--year { width: 11px; height: 11px; background: var(--star); box-shadow: 0 0 0 3px rgba(245, 201, 58, .25); }
+
+.nights__sky {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1;
+  justify-self: center;
+  touch-action: pan-y;
+}
+.nights__sky canvas { width: 100%; height: 100%; }
+.nights__tip {
+  position: absolute;
+  left: 0; top: 0;
+  margin: 0;
+  padding: 8px 12px 9px;
+  border-radius: var(--r-sm);
+  background: rgba(8, 22, 52, .9);
+  border: 1px solid rgba(251, 234, 160, .3);
+  font-size: var(--t-xs);
+  line-height: 1.35;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  transition: opacity .12s;
+}
+.nights__tip.is-on { opacity: 1; }
+.nights__tip strong { display: block; font-weight: 600; color: var(--halo); }
+
+/* ---------- a pintura ---------- */
+.portrait {
+  position: relative;
+  padding: clamp(56px, 9vw, 120px) 0 clamp(72px, 11vw, 140px);
+  /* a luz de museu caindo sobre o quadro */
+  background:
+    radial-gradient(closest-side circle at 32% 45%, rgba(251, 234, 160, .08), rgba(251, 234, 160, 0)),
+    linear-gradient(to bottom, var(--night), #0a1b40 50%, var(--night));
+}
+.portrait__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.portrait__figure { margin: 0; }
+
+.frame {
+  position: relative;
+  padding: clamp(12px, 1.8vw, 24px);
+  rotate: -1.4deg;
+  border-radius: 4px;
+  /* moldura dourada: listras de ouro, sombras do entalhe */
+  background:
+    linear-gradient(135deg, rgba(255, 243, 194, .55), rgba(255, 243, 194, 0) 30%, rgba(80, 45, 8, .35) 70%, rgba(255, 230, 150, .3)),
+    repeating-linear-gradient(45deg, #b07a22 0 3px, #c99232 3px 7px, #9a6a1c 7px 9px),
+    #b98428;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 240, 190, .55),
+    inset 0 0 0 6px rgba(90, 55, 12, .55),
+    inset 0 0 18px 4px rgba(60, 35, 5, .55),
+    0 30px 60px -20px rgba(0, 0, 0, .7),
+    0 0 80px -10px rgba(245, 201, 58, .18);
+  transition: rotate .8s var(--ease-out);
+}
+/* traço pintado por cima do ouro */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 2px;
+  border: 2px solid rgba(251, 234, 160, .55);
+  pointer-events: none;
+}
+.frame__canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 3px #3b2610, inset 0 0 30px rgba(0, 0, 0, .4);
+  background: var(--prussian);
+}
+.frame__canvas::after {
+  /* verniz: um brilho leve e um pouco de sombra nos cantos */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(8, 10, 30, .35));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4);
+  pointer-events: none;
+}
+.frame__canvas img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scale(1.001);
+  transition: transform 1.4s var(--ease-out);
+}
+.portrait__figure:hover .frame { rotate: -.4deg; }
+.portrait__figure:hover .frame__canvas img { transform: scale(1.05); }
+
+/* plaquinha de museu */
+.plaque {
+  width: max-content;
+  max-width: 100%;
+  margin: clamp(22px, 3vw, 32px) auto 0;
+  padding: 10px 22px 12px;
+  border-radius: 3px;
+  text-align: center;
+  background: linear-gradient(160deg, #e8c879, #b98a33 55%, #d9b25e);
+  color: #2a1a07;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 210, .6), 0 10px 24px -12px rgba(0, 0, 0, .8);
+}
+.plaque__title { display: block; font-style: italic; font-weight: 600; font-size: var(--t-base); line-height: 1.3; }
+.plaque__meta { display: block; font-size: var(--t-xs); color: #4a3210; }
+
+.portrait__text h2 {
+  font-size: var(--t-xl);
+  font-style: italic;
+  font-weight: 420;
+  color: #fbf3dc;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+.portrait__text p { color: var(--text-soft); max-width: 42ch; }
+.portrait__text b { color: var(--text); font-weight: 600; }
+.portrait__text .btn { margin-top: 10px; }
+
+/* ---------- constelação dos capítulos ---------- */
+.chapters {
+  position: relative;
+  padding: clamp(64px, 10vw, 130px) 0 clamp(80px, 12vw, 150px);
+  background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(15, 42, 99, .55), rgba(8, 22, 52, 0) 75%), var(--night);
+  overflow: hidden;
+}
+.chapters__head { text-align: center; margin-bottom: clamp(24px, 4vw, 48px); }
+.chapters__head h2 { font-size: var(--t-xl); font-style: italic; font-weight: 420; color: #fbf3dc; }
+.chapters__head p { margin: 12px 0 0; color: var(--text-soft); font-style: italic; }
+
+.chapters__map { position: relative; }
+.chapters__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.chapters__path {
+  fill: none;
+  stroke: var(--cerulean);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  opacity: .7;
+}
+.chapters__list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 460px;
+}
+/* cada estrela num ponto diferente do céu */
+.chapter--a { margin-top: 210px; }
+.chapter--b { margin-top: 30px; }
+.chapter--c { margin-top: 260px; }
+.chapter--d { margin-top: 70px; }
+
+.chapter a {
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: start;
+  gap: 14px;
+  padding: 10px 6px 14px;
+  text-decoration: none;
+  border-radius: var(--r-md);
+}
+.chapter__star {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-left: -6px;
+}
+.chapter__star svg { width: 100%; height: 100%; overflow: visible; }
+.chapter__star .core { fill: var(--star); filter: drop-shadow(0 0 8px rgba(245, 201, 58, .8)); transition: transform .5s var(--ease-out); transform-origin: 30px 30px; }
+.chapter__star .ring {
+  fill: none; stroke: var(--halo); stroke-width: 1.6; stroke-dasharray: 7 4.5; stroke-linecap: round; opacity: .8;
+  transform-origin: 30px 30px; transition: transform 1.2s var(--ease-out), opacity .4s;
+}
+.chapter__star .ring2 {
+  fill: none; stroke: var(--cerulean); stroke-width: 1.2; stroke-dasharray: 4 7; stroke-linecap: round; opacity: .55;
+  transform-origin: 30px 30px; transition: transform 1.4s var(--ease-out), opacity .4s;
+}
+.chapter__body { display: grid; gap: 6px; max-width: 24ch; }
+.chapter__title {
+  font-size: var(--t-lg);
+  font-style: italic;
+  font-weight: 450;
+  line-height: 1.1;
+  color: #fbf3dc;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  transition: color .3s;
+}
+.chapter__desc { font-size: var(--t-sm); line-height: 1.5; color: var(--text-soft); }
+
+.chapter a:hover .chapter__title, .chapter a:focus-visible .chapter__title { color: var(--halo); }
+.chapter a:hover .core, .chapter a:focus-visible .core { transform: scale(1.25); }
+.chapter a:hover .ring, .chapter a:focus-visible .ring { transform: rotate(120deg) scale(1.1); opacity: 1; }
+.chapter a:hover .ring2, .chapter a:focus-visible .ring2 { transform: rotate(-90deg) scale(1.06); opacity: .9; }
+
+/* ---------- telas médias ---------- */
+@media (max-width: 1080px) {
+  .chapters__list { min-height: 0; }
+  .chapter--a { margin-top: 170px; }
+  .chapter--b { margin-top: 20px; }
+  .chapter--c { margin-top: 200px; }
+  .chapter--d { margin-top: 60px; }
+}
+
+@media (max-width: 860px) {
+  .nights__grid, .portrait__grid { grid-template-columns: minmax(0, 1fr); }
+  .nights__sky { max-width: 460px; order: -1; }
+  .portrait__text { text-align: left; }
+
+  /* a constelação vira um caminho de estrelas descendo */
+  .chapters__head { text-align: left; }
+  .chapters__list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .chapter { margin-top: 0 !important; }
+  .chapter:nth-child(even) { padding-left: 34px; }
+  .chapter a { grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 16px; }
+  .chapter__star { width: 56px; height: 56px; margin-left: 0; }
+  .chapter__body { max-width: none; }
+}
+
+@media (max-width: 520px) {
+  .hero__name--a { transform: translateX(-.3em); }
+  .hero__name--b { transform: translateX(.2em); }
+  .hero__veil {
+    background:
+      radial-gradient(ellipse 80% 42% at 50% 46%, rgba(6, 16, 40, .78) 0%, rgba(6, 16, 40, .5) 50%, rgba(6, 16, 40, 0) 100%),
+      linear-gradient(to bottom, rgba(6, 16, 40, .35), rgba(6, 16, 40, 0) 22%);
+  }
+  .frame { rotate: -1deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__name .l, .hero__amp-glyph { opacity: 1; transform: none; }
+  .hero__swirl path { stroke-dashoffset: 0; }
+  .hero__hint { display: none; }
+}
