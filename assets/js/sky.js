@@ -433,8 +433,8 @@
   }
 
   window.Sky = {
-    setEnergy: function (e) { globalEnergy = Math.max(0, Math.min(1, e || 0)); },
-    pulse: function (amount) { pulseEnergy = Math.min(1, pulseEnergy + (amount || 0.6)); },
+    setEnergy: function (e) { globalEnergy = Math.max(0, Math.min(1, +e || 0)) || 0; },
+    pulse: function (amount) { pulseEnergy = Math.min(1, pulseEnergy + (+amount || 0.6)) || 0; },
     init: init
   };
 
